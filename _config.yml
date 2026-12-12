@@ -1,5 +1,5 @@
 ---
-# Build settings only. The site's content lives in _data/:
+# Build settings only. Content lives in _data/ and _projects/:
 #
 #   _data/profile.yml  name, tagline, meta description, portrait, links, CV
 #   _data/home.yml     the home page
@@ -29,6 +29,11 @@ encoding: utf-8
 # which publishes an unused assets/css/style.css. This site brings its own CSS.
 theme: null
 
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
 plugins:
 - jekyll-sitemap
 
@@ -41,9 +46,13 @@ exclude:
 - README.md
 - LICENSE
 
-# The photography galleries stay reachable at their old URLs but are
-# deliberately not linked from the site — keep them out of the sitemap too.
 defaults:
+- scope:
+    path: ""
+    type: projects
+  values:
+    layout: project
+# The old galleries stay reachable at their original URLs but out of the sitemap.
 - scope:
     path: photography
   values:

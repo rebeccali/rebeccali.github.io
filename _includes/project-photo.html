@@ -1,0 +1,8 @@
+<figure>
+  <a href="{{ include.photo.src | relative_url | escape }}">
+    <img src="{{ include.photo.src | relative_url | escape }}" alt="{{ include.photo.alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %}>
+  </a>
+  {% if include.photo.caption and include.photo.caption != empty %}
+    <figcaption>{{ include.photo.caption | escape }}</figcaption>
+  {% endif %}
+</figure>

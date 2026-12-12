@@ -1,0 +1,88 @@
+media:
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: _projects
+    subfolders: false
+    filename: '{primary}.md'
+    view:
+      primary: title
+      fields: [title, date, published]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Project date
+        type: date
+        required: true
+      - name: description
+        label: Card summary
+        type: text
+        description: One short sentence for the Projects page. Leave blank to use the start of the description.
+      - name: body
+        label: Description
+        type: rich-text
+        required: true
+        description: Switch to Source to write Markdown directly.
+      - name: images
+        label: Photos
+        description: The first photo is the cover. Drag to reorder or leave this empty for a text-only project.
+        type: object
+        list:
+          collapsible:
+            summary: '{index}. {alt}'
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Alt text
+            description: Briefly describe the image for people using screen readers.
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: fit_cover
+        label: Show the whole cover on the card
+        type: boolean
+        default: false
+        description: Useful for wide diagrams and tall photos. The project page always shows the full image.
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: Enter a full URL starting with https:// or http://
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: Turn off to hide this page from the site. The Markdown and images will still be public on GitHub.

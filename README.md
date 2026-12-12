@@ -1,13 +1,12 @@
 # rebecca.li
 
-Single-page personal site. Jekyll on GitHub Pages, served from `master` at the apex
+Personal site. Jekyll on GitHub Pages, served from `master` at the apex
 domain `rebecca.li` (see `CNAME`).
 
 ## Structure
 
-Text and layout are kept apart: everything you would want to *edit* — prose,
-job titles, dates, publications, links — lives in `_data/*.yml`, and the `.html`
-files are loops over it.
+The home page and CV use YAML data files. Each project is a Markdown file
+with its own photos and metadata.
 
 ```
 _data/profile.yml     Name, tagline, meta description, portrait, every link,
@@ -18,6 +17,14 @@ _data/cv.yml          CV page content. GENERATED from the resume - see below.
 _data/cv_page.yml     CV page furniture: title, headings, nav labels.
 _data/orgs.yml        Logo registry: one entry per company or org, shared by
                       the home page and the CV.
+
+_projects/*.md        One Markdown file per project.
+.pages.yml            Pages CMS editor and media library configuration.
+_data/projects.yml    Projects index title, description and empty state.
+projects.html         Project cards at /projects/, newest first.
+_layouts/project.html Individual project pages at /projects/<filename>/.
+_includes/project-photo.html  Linked photo with an optional caption.
+assets/css/projects.css       Styles shared by the project index and articles.
 
 index.html            Home page template. Loops over _data/home.yml.
 cv.html               CV template at /cv/. Loops over _data/cv.yml.
@@ -38,7 +45,7 @@ assets/cv-*.pdf       CV, copied in from the resume repo (see below).
 _archive/             Retired blog posts. Not built, not published.
 photography/          Pre-generated gallery HTML from the old site. Still live at
                       /photography/<gallery>/, deliberately unlinked from the site.
-img/                  Images for the archived posts.
+img/                  Project photos and older images used by the archive.
 assets/css/main.css   Legacy stylesheets. The photography galleries load these.
 assets/css/gallery.css  Do not delete.
 assets/fonts/font-awesome/  Ditto — the galleries reference it.
@@ -61,6 +68,32 @@ Each data file starts with a comment explaining its own shape; the short version
   `_data/profile.yml`, once, for every page that uses it.
 - **Take down the "currently looking" callout** — delete the `availability:`
   key in `_data/home.yml` and the paragraph disappears.
+
+## Adding and editing projects
+
+Once the configuration is on `master`, sign in to [Pages CMS](https://app.pagescms.org/)
+with GitHub. Install the Pages CMS GitHub App for just
+`rebeccali/rebeccali.github.io` and open that repository. The editor reads
+[`.pages.yml`](.pages.yml) automatically.
+
+1. Select `master` and **Projects**. Create an entry or open an existing one.
+2. Enter a title, project date and description. Choose **Source** to edit raw
+   Markdown. The card summary defaults to the opening text.
+3. Optionally add photos, captions, tags and links. The first photo is the
+   cover. Reorder the photos to change it. Use **Show the whole cover on the
+   card** to avoid cropping. Click a photo on the project page to see it full size.
+4. Set **Published** and save. Saving commits to the selected branch.
+   GitHub Pages rebuilds automatically from `master`. Changes on a review
+   branch appear on the website after merge.
+
+Turn off **Published** before saving a draft. This hides the page from the
+site, but **the repository and uploads are public**, including draft text
+and images. Avoid uploading anything private.
+
+You can also copy [an existing project](_projects/lasernotes.md) into
+`_projects/` with a new filename. For example, `_projects/sun-tracker.md`
+becomes `/projects/sun-tracker/`. Keep the filename when changing the title
+to preserve incoming links. The layout is set automatically in `_config.yml`.
 
 ## Local development
 

@@ -3,32 +3,37 @@
 {%- assign page_data = site.data[page.data] -%}
 {%- assign site_title = profile.name -%}
 {%- assign page_title = page.title | default: page_data.title | default: site_title -%}
-{%- assign page_desc = page.description | default: page_data.description | default: profile.description -%}
+{%- assign excerpt = page.excerpt | strip_html | strip | truncate: 160 -%}
+{%- assign page_desc = page.description | default: page_data.description | default: excerpt | default: profile.description -%}
+{%- assign preview_image = page.images.first.src | default: profile.portrait -%}
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page_title != site_title %}{{ page_title }} &middot; {{ site_title }}{% else %}{{ site_title }} &middot; {{ profile.tagline }}{% endif %}</title>
-  <meta name="description" content="{{ page_desc }}">
+  <title>{% if page_title != site_title %}{{ page_title | escape }} &middot; {{ site_title }}{% else %}{{ site_title }} &middot; {{ profile.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ page_desc | escape_once }}">
   <meta name="author" content="{{ profile.name }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:site_name" content="{{ site_title }}">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ page_title }}">
-  <meta property="og:description" content="{{ page_desc }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape_once }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ profile.portrait | absolute_url }}">
+  <meta property="og:image" content="{{ preview_image | absolute_url | escape }}">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{{ page_title }}">
-  <meta name="twitter:description" content="{{ page_desc }}">
-  <meta name="twitter:image" content="{{ profile.portrait | absolute_url }}">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ page_desc | escape_once }}">
+  <meta name="twitter:image" content="{{ preview_image | absolute_url | escape }}">
 
   <meta name="theme-color" content="{{ profile.theme_color.light }}" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="{{ profile.theme_color.dark }}" media="(prefers-color-scheme: dark)">
   <link rel="shortcut icon" href="{{ profile.favicon | relative_url }}" type="image/x-icon">
 
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if page.collection == 'projects' or page.data == 'projects' %}
+  <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">
+  {% endif %}
 </head>

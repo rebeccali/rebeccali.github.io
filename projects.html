@@ -1,0 +1,37 @@
+---
+layout: default
+permalink: /projects/
+data: projects
+---
+<div class="page projects">
+  <header class="page-head">
+    <p class="breadcrumb"><a href="{{ '/' | relative_url }}">← {{ site.data.profile.name }}</a></p>
+    <h1>{{ site.data.projects.title }}
+      <svg class="flight" aria-hidden="true" viewBox="0 0 150 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+        <path stroke-dasharray="3 5" d="M2 30Q24 9 49 26C76 46 79 13 63 16S61 55 107 24"/>
+        <path fill="#f9d7c2" d="M107 18L146 3L129 37L123 25L107 18Z"/>
+        <path d="M146 3L123 25L118 35L119 23Z"/>
+      </svg>
+    </h1>
+  </header>
+  <main class="project-grid">
+    {% assign projects = site.projects | sort: 'date' | reverse %}
+    {% for project in projects %}
+      {% assign cover = project.images.first %}
+      <a class="project-card" href="{{ project.url | relative_url }}">
+        {% if cover %}
+          <img{% if project.fit_cover %} class="fit-cover"{% endif %} src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
+        {% endif %}
+        <div class="card-copy">
+          <time datetime="{{ project.date | date: '%F' }}">{{ project.date | date: '%b %Y' }}</time>
+          <h2>{{ project.title | escape }} <span aria-hidden="true">↗</span></h2>
+          {% assign excerpt = project.excerpt | strip_html | strip | truncate: 125 %}
+          <p>{{ project.description | default: excerpt | escape_once }}</p>
+        </div>
+      </a>
+    {% else %}
+      <p>{{ site.data.projects.empty }}</p>
+    {% endfor %}
+  </main>
+  {% include footer.html %}
+</div>
