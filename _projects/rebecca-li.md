@@ -1,7 +1,7 @@
 ---
 title: rebecca.li
 date: 2015-12-10
-description: This little corner of the internet, built with Jekyll and GitHub Pages.
+description: "My personal website, rebecca.li."
 tags: [Jekyll, Markdown]
 images:
   - src: /img/projects/rebecca-li.svg
@@ -12,4 +12,4 @@ links:
 published: true
 ---
 
-I started this site in 2015. Each project you see here comes from one Markdown file. Jekyll builds the page and adds a link to the project list. GitHub Pages handles publishing.
+I use Jekyll to turn Markdown files into project pages and GitHub Pages to publish them.

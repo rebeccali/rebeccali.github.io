@@ -14,15 +14,18 @@ data: projects
       <ul class="project-list">
         {% for project in projects %}
           {% assign cover = project.images.first %}
-          {% assign excerpt = project.excerpt | strip_html | strip | truncate: 130 %}
-          {% assign summary = project.description | default: excerpt %}
+          {% if project.description and project.description != empty %}
+            {% assign summary = project.description | escape_once | markdownify | strip | remove: '<p>' | remove: '</p>' %}
+          {% else %}
+            {% assign summary = project.excerpt | strip_html | strip | truncate: 130 | escape_once %}
+          {% endif %}
           <li>
             <a href="{{ project.url | relative_url }}">
               {{- project.title | escape -}}
               {%- if cover.src -%}
                 <img src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
               {%- endif -%}
-            </a>{% if summary != empty %} — {{ summary | escape_once }}{% endif %}
+            </a>{% if summary != empty %} — {{ summary }}{% endif %}
           </li>
         {% endfor %}
       </ul>

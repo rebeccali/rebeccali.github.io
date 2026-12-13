@@ -1,7 +1,7 @@
 ---
 title: LaserNotes
 date: 2026-12-11
-description: A notes app that saves everything as Markdown on my own server.
+description: "*A notes app* I host on my own server to replace Google Keep. I tweaked the Android widget for sharing recipes."
 tags: [iOS, Android, Web]
 images:
   - src: /img/projects/lasernotes.svg
@@ -12,4 +12,4 @@ links:
 published: true
 ---
 
-I wanted the feel of sticky notes with the simplicity of Markdown files. LaserNotes lets me share a checklist, edit it offline on my phone, and sync it back to my server.
+LaserNotes saves notes and checklists as Markdown files. I can share individual notes and edit grocery lists offline.

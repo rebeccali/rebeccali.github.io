@@ -1,7 +1,7 @@
 ---
 title: Cabin
 date: 2026-12-11
-description: A shared place to plan a weekend away with friends.
+description: "*A trip planning web app* to replace my flight and Airbnb spreadsheets and split costs without Splitwise."
 tags: [TypeScript, React, SQLite]
 images:
   - src: /img/projects/cabin.svg
@@ -12,4 +12,4 @@ links:
 published: true
 ---
 
-Who’s driving back on Sunday? How much pasta do we need for twelve people? I built Cabin so friends can plan rides, turn recipes into a grocery list, and split the bill.
+Cabin helps our group compare rentals, plan carpools and meals, and settle expenses after a trip.

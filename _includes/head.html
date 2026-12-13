@@ -5,6 +5,9 @@
 {%- assign page_title = page.title | default: page_data.title | default: site_title -%}
 {%- assign excerpt = page.excerpt | strip_html | strip | truncate: 160 -%}
 {%- assign page_desc = page.description | default: page_data.description | default: excerpt | default: profile.description -%}
+{%- if page.collection == 'projects' and page.description -%}
+  {%- assign page_desc = page_desc | markdownify | strip_html | strip -%}
+{%- endif -%}
 {%- assign preview_image = page.images.first.src | default: profile.portrait -%}
 <head>
   <meta charset="utf-8">
