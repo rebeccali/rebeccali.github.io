@@ -21,7 +21,7 @@ _data/orgs.yml        Logo registry: one entry per company or org, shared by
 _projects/*.md        One Markdown file per project.
 .pages.yml            Pages CMS editor and media library configuration.
 _data/projects.yml    Projects index title, description and empty state.
-projects.html         Project cards at /projects/, newest first.
+projects.html         Project links at /projects/, newest first.
 _layouts/project.html Individual project pages at /projects/<filename>/.
 _includes/project-photo.html  Linked photo with an optional caption.
 assets/css/projects.css       Styles shared by the project index and articles.
@@ -78,10 +78,10 @@ with GitHub. Install the Pages CMS GitHub App for just
 
 1. Select `master` and **Projects**. Create an entry or open an existing one.
 2. Enter a title, project date and description. Choose **Source** to edit raw
-   Markdown. The card summary defaults to the opening text.
+   Markdown. The optional summary is used for search and social previews.
 3. Optionally add photos, captions, tags and links. The first photo is the
-   cover. Reorder the photos to change it. Use **Show the whole cover on the
-   card** to avoid cropping. Click a photo on the project page to see it full size.
+   cover and appears when you hover over a project link on desktop. Reorder
+   photos to change it. Click a photo on the project page to see it full size.
 4. Set **Published** and save. Saving commits to the selected branch.
    GitHub Pages rebuilds automatically from `master`. Changes on a review
    branch appear on the website after merge.

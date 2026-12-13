@@ -12,4 +12,4 @@ links:
 published: true
 ---
 
-I started this site in 2015. Each project you see here comes from one Markdown file. Jekyll turns it into a card and a page, and GitHub Pages takes care of publishing.
+I started this site in 2015. Each project you see here comes from one Markdown file. Jekyll builds the page and adds a link to the project list. GitHub Pages handles publishing.

@@ -3,7 +3,6 @@ title: Love, hate, and OpenSCAD
 date: 2015-12-11
 description: A quarter turn changes one word into another.
 tags: [OpenSCAD, Art]
-fit_cover: true
 images:
   - src: /img/lovehaterender.png
     alt: A three-dimensional block formed by the intersecting letters of LOVE and HATE

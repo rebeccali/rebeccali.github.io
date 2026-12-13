@@ -28,9 +28,9 @@ content:
         type: date
         required: true
       - name: description
-        label: Card summary
+        label: Page summary
         type: text
-        description: One short sentence for the Projects page. Leave blank to use the start of the description.
+        description: One sentence for search and social previews. Leave blank to use the start of the description.
       - name: body
         label: Description
         type: rich-text
@@ -38,7 +38,7 @@ content:
         description: Switch to Source to write Markdown directly.
       - name: images
         label: Photos
-        description: The first photo is the cover. Drag to reorder or leave this empty for a text-only project.
+        description: The first photo appears on hover and at the top of the page. Drag to reorder or leave this empty for a text-only project.
         type: object
         list:
           collapsible:
@@ -56,11 +56,6 @@ content:
           - name: caption
             label: Caption
             type: string
-      - name: fit_cover
-        label: Show the whole cover on the card
-        type: boolean
-        default: false
-        description: Useful for wide diagrams and tall photos. The project page always shows the full image.
       - name: tags
         label: Tags
         type: string
