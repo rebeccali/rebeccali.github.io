@@ -30,7 +30,7 @@ content:
       - name: description
         label: Page summary
         type: text
-        description: Short summary beside the project link. Use Markdown for emphasis or leave blank to use the opening text.
+        description: Wrap the link text in single asterisks, like `*A notes app* for Android.` Without italics, the whole summary links to the project.
       - name: body
         label: Description
         type: rich-text
