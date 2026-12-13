@@ -14,19 +14,38 @@ data: projects
       <ul class="project-list">
         {% for project in projects %}
           {% assign cover = project.images.first %}
+          {% assign excerpt = project.excerpt | strip_html | strip | truncate: 130 %}
+          {% assign summary = project.description | default: excerpt %}
           <li>
             <a href="{{ project.url | relative_url }}">
-              <span class="project-name">{{ project.title | escape }}</span>
-              <span class="leader" aria-hidden="true">
-                {% if cover %}
-                  <img src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
-                {% endif %}
-              </span>
-              <time datetime="{{ project.date | date: '%F' }}">{{ project.date | date: '%Y' }}</time>
-            </a>
+              {{- project.title | escape -}}
+              {%- if cover.src -%}
+                <img src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
+              {%- endif -%}
+            </a>{% if summary != empty %} — {{ summary | escape_once }}{% endif %}
           </li>
         {% endfor %}
       </ul>
+      <script>
+        // Keep the preview on screen and let readers dismiss it without losing focus.
+        for (const image of document.querySelectorAll('.project-list img')) {
+          const link = image.parentElement;
+          function positionPreview() {
+            image.hidden = false;
+            const { top, bottom } = link.parentElement.getBoundingClientRect();
+            image.classList.toggle('below', top < 120 && innerHeight - bottom > top);
+          }
+          link.addEventListener('pointerenter', positionPreview);
+          link.addEventListener('focus', positionPreview);
+        }
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            for (const image of document.querySelectorAll('.project-list a:is(:hover, :focus-visible) img')) {
+              image.hidden = true;
+            }
+          }
+        });
+      </script>
     {% else %}
       <p>{{ site.data.projects.empty }}</p>
     {% endif %}

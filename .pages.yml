@@ -30,7 +30,7 @@ content:
       - name: description
         label: Page summary
         type: text
-        description: One sentence for search and social previews. Leave blank to use the start of the description.
+        description: One sentence beside the project link and in search and social previews. Leave blank to use the start of the description.
       - name: body
         label: Description
         type: rich-text
