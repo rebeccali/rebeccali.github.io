@@ -1,7 +1,7 @@
 ---
 title: Cabin
 date: 2026-12-11
-description: "I built *Cabin* to replace my flight and Airbnb spreadsheets and split trip expenses without Splitwise."
+description: "I built *cabin-trip-planning* to plan trips - replacing spreadsheets for flights and airbnbs, organizing food and activites, as well as abandoning Splitwise."
 tags: [TypeScript, React, SQLite]
 images:
   - src: /img/projects/cabin.svg
