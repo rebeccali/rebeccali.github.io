@@ -23,7 +23,7 @@
 .project-list img {
   display: none;
   position: absolute;
-  left: -2.25rem;
+  left: clamp(0px, var(--link-center, 5rem) - 5rem, 100% - 10rem);
   bottom: calc(100% + .4rem);
   z-index: 1;
   pointer-events: none;

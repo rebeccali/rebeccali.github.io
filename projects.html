@@ -35,7 +35,9 @@ data: projects
           const link = image.parentElement;
           function positionPreview() {
             image.hidden = false;
-            const { top, bottom } = link.parentElement.getBoundingClientRect();
+            const { top, bottom, left } = link.parentElement.getBoundingClientRect();
+            const name = link.getBoundingClientRect();
+            image.style.setProperty('--link-center', (name.left + name.width / 2 - left) + 'px');
             image.classList.toggle('below', top < 120 && innerHeight - bottom > top);
           }
           link.addEventListener('pointerenter', positionPreview);

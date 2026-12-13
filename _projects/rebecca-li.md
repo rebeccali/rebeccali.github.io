@@ -1,7 +1,7 @@
 ---
 title: rebecca.li
 date: 2015-12-10
-description: "*My personal website*, rebecca.li."
+description: "My personal website, *rebecca.li*."
 tags: [Jekyll, Markdown]
 images:
   - src: /img/projects/rebecca-li.svg

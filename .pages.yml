@@ -30,7 +30,7 @@ content:
       - name: description
         label: Page summary
         type: text
-        description: Wrap the link text in single asterisks, like `*A notes app* for Android.` Without italics, the whole summary links to the project.
+        description: Wrap the link text in single asterisks, like `I built *LaserNotes* for Android.` Without italics, the whole summary links to the project.
       - name: body
         label: Description
         type: rich-text

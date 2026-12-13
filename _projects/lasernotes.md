@@ -1,7 +1,7 @@
 ---
 title: LaserNotes
 date: 2026-12-11
-description: "*A notes app* I host on my own server to replace Google Keep. I tweaked the Android widget for sharing recipes."
+description: "Google Keep’s Android widget felt too limited, so I built *LaserNotes* with a better widget and recipe scaling. It runs on my server and saves notes as Markdown files I can open in Obsidian."
 tags: [iOS, Android, Web]
 images:
   - src: /img/projects/lasernotes.svg

@@ -79,7 +79,7 @@ with GitHub. Install the Pages CMS GitHub App for just
 1. Select `master` and **Projects**. Create an entry or open an existing one.
 2. Enter a title, project date and description. Choose **Source** to edit raw
    Markdown. In the summary, wrap the words you want to link in single asterisks,
-   as in `*A notes app* for Android.` The first italic phrase links to the
+   as in `I built *LaserNotes* for Android.` The first italic phrase links to the
    project. Without italics, the whole summary is linked. A blank summary
    uses the opening text.
 3. Optionally add photos, captions, tags and links. The first photo is the
