@@ -2,6 +2,7 @@
 title: rebecca.li
 date: 2015-12-10
 description: My personal website, *rebecca.li*.
+external_url: https://rebecca.li
 images:
   - src: /img/screenshot-2026-12-13-at-7-26-42-pm.png
     alt: My website screenshot
