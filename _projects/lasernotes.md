@@ -5,6 +5,7 @@ description: >-
   Google Keep’s Android widget missed some features, so I built *LaserNotes*
   with a better widget. It runs on my server and saves notes as Markdown files I
   can open in Obsidian.
+external_url: https://github.com/rebeccali/lasernotes-public
 images:
   - src: /img/lasernotes-png.png
     alt: Lasernotes screenshot

@@ -31,6 +31,13 @@ content:
         label: Page summary
         type: text
         description: Wrap the link text in single asterisks, like `I built *LaserNotes* for Android.` Without italics, the whole summary links to the project.
+      - name: external_url
+        label: External URL
+        type: string
+        description: Open this URL from the Projects list. Leave blank to open the project page on rebecca.li.
+        pattern:
+          regex: '^https?://\S+$'
+          message: Enter a full URL starting with https:// or http://
       - name: body
         label: Description
         type: rich-text
@@ -62,6 +69,7 @@ content:
         list: true
       - name: links
         label: Links
+        description: Additional links on the individual project page.
         type: object
         list: true
         fields:

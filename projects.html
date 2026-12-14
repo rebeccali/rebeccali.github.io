@@ -19,8 +19,14 @@ data: projects
             {% assign excerpt = project.excerpt | strip_html | strip | truncate: 130 %}
             {% capture summary %}<em>{{ summary | strip_html | default: excerpt | default: project.title | escape_once }}</em>{% endcapture %}
           {% endunless %}
+          {% assign destination = project.external_url | strip %}
+          {% assign https = destination | slice: 0, 8 %}
+          {% assign http = destination | slice: 0, 7 %}
+          {% unless https == 'https://' or http == 'http://' %}
+            {% assign destination = project.url | relative_url %}
+          {% endunless %}
           {% capture link_start -%}
-            <a href="{{ project.url | relative_url }}">
+            <a href="{{ destination | escape }}">
               {%- if cover.src -%}
                 <img src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
               {%- endif -%}
