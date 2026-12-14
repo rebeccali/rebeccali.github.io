@@ -1,0 +1,59 @@
+---
+layout: default
+permalink: /projects/
+data: projects
+---
+<div class="page projects">
+  <header class="page-head">
+    <p class="breadcrumb"><a href="{{ '/' | relative_url }}">← {{ site.data.profile.name }}</a></p>
+    <h1>{{ site.data.projects.title }}</h1>
+  </header>
+  <main>
+    {% assign projects = site.projects | sort: 'date' | reverse %}
+    {% if projects.size > 0 %}
+      <ul class="project-list">
+        {% for project in projects %}
+          {% assign cover = project.images.first %}
+          {% assign summary = project.description | escape_once | markdownify | strip | remove: '<p>' | remove: '</p>' %}
+          {% unless summary contains '<em>' %}
+            {% assign excerpt = project.excerpt | strip_html | strip | truncate: 130 %}
+            {% capture summary %}<em>{{ summary | strip_html | default: excerpt | default: project.title | escape_once }}</em>{% endcapture %}
+          {% endunless %}
+          {% capture link_start -%}
+            <a href="{{ project.url | relative_url }}">
+              {%- if cover.src -%}
+                <img src="{{ cover.src | relative_url | escape }}" alt="" loading="lazy">
+              {%- endif -%}
+              <em>
+          {%- endcapture %}
+          <li>{{ summary | replace_first: '<em>', link_start | replace_first: '</em>', '</em></a>' }}</li>
+        {% endfor %}
+      </ul>
+      <script>
+        // Keep the preview on screen and let readers dismiss it without losing focus.
+        for (const image of document.querySelectorAll('.project-list img')) {
+          const link = image.parentElement;
+          function positionPreview() {
+            image.hidden = false;
+            const { top, bottom, left } = link.parentElement.getBoundingClientRect();
+            const name = link.getBoundingClientRect();
+            image.style.setProperty('--link-center', (name.left + name.width / 2 - left) + 'px');
+            image.classList.toggle('below', top < 120 && innerHeight - bottom > top);
+          }
+          link.addEventListener('pointerenter', positionPreview);
+          link.addEventListener('focus', positionPreview);
+        }
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            for (const image of document.querySelectorAll('.project-list a:is(:hover, :focus-visible) img')) {
+              image.hidden = true;
+            }
+          }
+        });
+      </script>
+    {% else %}
+      <p>{{ site.data.projects.empty }}</p>
+    {% endif %}
+  </main>
+  {% include footer.html %}
+</div>

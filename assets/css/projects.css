@@ -1,0 +1,82 @@
+.projects main, .project main { margin-bottom: 3rem; }
+.projects, .project { overflow-wrap: anywhere; }
+
+.projects .page-head { padding-bottom: .8rem; }
+.projects .page-head h1 {
+  font: 600 1.2rem/1.4 system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.project-list { margin: 0; padding-left: 2.25rem; }
+.project-list li { position: relative; }
+.project-list li + li { margin-top: .6rem; }
+.project-list li::marker { color: var(--muted); }
+
+.project-list a {
+  color: #0000b0;
+  text-decoration-color: #aaaade;
+}
+
+.project-list a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+.project-list img {
+  display: none;
+  position: absolute;
+  left: clamp(0px, var(--link-center, 5rem) - 5rem, 100% - 10rem);
+  bottom: calc(100% + .4rem);
+  z-index: 1;
+  pointer-events: none;
+  max-width: min(10rem, 100%);
+  max-height: min(6.75rem, 35vh);
+  box-shadow: 0 2px 9px #30262c26;
+}
+
+.project-list img.below { top: calc(100% + .4rem); bottom: auto; }
+.project-list a:focus-visible img:not([hidden]) { display: block; }
+
+@media (hover: hover) {
+  .project-list:not(:has(a:focus-visible)) a:hover img:not([hidden]) { display: block; }
+}
+
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.project-meta {
+  color: var(--muted);
+  font: .8rem/1.5 system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: .4rem 0 0;
+}
+
+.project-meta span::before { content: "·"; margin-right: .75rem; }
+.project .page-head h1 { line-height: 1.2; }
+.project figure { margin: 0; }
+.project main > figure { margin-bottom: 1.75rem; }
+
+.project img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  margin: auto;
+  border-radius: .4rem;
+}
+
+.project figcaption {
+  color: var(--muted);
+  font-size: .91rem;
+  line-height: 1.4;
+  margin-top: .55rem;
+  text-align: center;
+}
+
+.project-gallery { margin-top: 2rem; }
+.project-body h2 { margin-top: 2rem; }
+.project-body pre, .project-body table { display: block; overflow-x: auto; }
+.project-body pre { background: var(--tile); padding: 1rem; font-size: .9rem; }
