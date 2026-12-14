@@ -13,4 +13,4 @@ links:
     url: https://github.com/rebeccali/rebeccali.github.io
 published: true
 ---
-I use Jekyll to turn Markdown files into project pages and GitHub Pages to publish them.
+
