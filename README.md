@@ -82,10 +82,13 @@ with GitHub. Install the Pages CMS GitHub App for just
    as in `I built *LaserNotes* for Android.` The first italic phrase links to the
    project. Without italics, the whole summary is linked. A blank summary
    uses the opening text.
-3. Optionally add photos, captions, tags and links. The first photo is the
+3. To send the project link directly to another site, fill in **External URL**
+   (`external_url` in Markdown). Leave it blank to use the local project page.
+   The local page and its **Links** remain available either way.
+4. Optionally add photos, captions, tags and links. The first photo is the
    cover and appears when you hover over a project link on desktop. Reorder
    photos to change it. Click a photo on the project page to see it full size.
-4. Set **Published** and save. Saving commits to the selected branch.
+5. Set **Published** and save. Saving commits to the selected branch.
    GitHub Pages rebuilds automatically from `master`. Changes on a review
    branch appear on the website after merge.
 
