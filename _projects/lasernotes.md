@@ -2,9 +2,8 @@
 title: LaserNotes
 date: 2026-12-11
 description: >-
-  Google Keep’s Android widget missed some features, so I built *LaserNotes*
-  with a better widget. It runs on my server and saves notes as Markdown files I
-  can open in Obsidian.
+  I built *LaserNotes* as a better Google Keep. The notes are stored privately
+  as markdown on my server, and the Andriod widget is faster and cleaner.
 external_url: https://github.com/rebeccali/lasernotes-public
 images:
   - src: /img/lasernotes-png.png
