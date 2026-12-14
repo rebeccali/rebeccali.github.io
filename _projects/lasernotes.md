@@ -1,9 +1,9 @@
 ---
 title: LaserNotes
 date: 2026-12-11
-description: >-
+description: >
   I built *LaserNotes* as a better Google Keep. The notes are stored privately
-  as markdown on my server, and the Andriod widget is faster and cleaner.
+  as markdown on my server, and the Andriod widget is faster and cleaner. (2026)
 external_url: https://github.com/rebeccali/lasernotes-public
 images:
   - src: /img/lasernotes-png.png
