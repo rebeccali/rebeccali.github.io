@@ -14,7 +14,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% if page_title != site_title %}{{ page_title | escape }} &middot; {{ site_title }}{% else %}{{ site_title }} &middot; {{ profile.tagline }}{% endif %}</title>
+  <title>{% if page_title != site_title %}{{ page_title | escape }} &middot; {{ site_title }}{% else %}{{ site_title }}{% endif %}</title>
   <meta name="description" content="{{ page_desc | escape_once }}">
   <meta name="author" content="{{ profile.name }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
