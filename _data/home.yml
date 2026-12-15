@@ -11,18 +11,20 @@ masthead:
 
 about:
   lede: >-
-    I build technology tackling climate change. For the last four years that meant plasma cameras 
-    (ask me about bolometry!)
-    with the SPARC Diagnostics team at Commonwealth Fusion Systems. Before that,
-    I worked on robots - surgical simulation, quadrotor swarms, and flight controls for electric aircraft.
+    I’m an engineer who builds hardware (bolometers) and software (tomography, surgical simulation,
+    graph neural networks, auto-landing algorithms). So far, most of that work has served electrification
+    (fusion power at <a href="https://cfs.energy">Commonwealth Fusion Systems</a>, eVTOL aircraft at Kitty Hawk).
+    I love serving as the person who cuts across teams, connecting requirements to design and physicists
+    to technicians; I bring order to messy projects and fill the gaps to get the job done.
   paragraphs:
     - >-
-      I want a world resilient to climate change, where people flourish in work, in play,
-      and in community. My piece of that is making cutting-edge tech into cheap-and-robust tech.
+      I want a world resilient to climate change, where people flourish in work, in play and in community.
+      My piece of that is turning first-of-a-kind prototypes into cheap, robust tech.
   # Optional key for job search.
   availability: >-
-    <strong>I'm looking for my next role developing climate technology</strong> (ideally early-stage, ideally near Boston, MA).
-    If you'd like to chat, <a href="#contact">drop me a line</a>.
+    I'm looking for my next role in climate science and technology.
+    <strong>If you need an engineer who loves turning prototypes into impact, while connecting the science,
+    the engineering and the people along the way, <a href="mailto:make@rebecca.li">drop me a line</a>.</strong>
 
 highlights:
   heading: Where I've worked
