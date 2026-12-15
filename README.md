@@ -27,7 +27,6 @@ _includes/project-photo.html  Linked photo with an optional caption.
 assets/css/projects.css       Styles shared by the project index and articles.
 
 index.html            Home page template. Loops over _data/home.yml.
-cv.html               CV template at /cv/. Loops over _data/cv.yml.
 _layouts/default.html Bare HTML shell.
 _includes/head.html   Meta tags, OG/Twitter cards, stylesheet link.
 _includes/entry.html  One CV entry: logo, title, role, dates, prose.
