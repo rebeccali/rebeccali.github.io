@@ -3,7 +3,7 @@
 
 masthead:
   # Keys from links: in _data/profile.yml.
-  links: [email, github, linkedin, google_scholar]
+  links: [github, linkedin, google_scholar]
   cta:
     pdf: CV (PDF)
     full: Experience →
