@@ -3,10 +3,9 @@
 
 masthead:
   # Keys from links: in _data/profile.yml.
-  links: [email, github, linkedin, google_scholar]
+  links: [github, linkedin, google_scholar]
   cta:
     pdf: CV (PDF)
-    full: Experience →
     projects: Projects →
 
 about:
@@ -49,7 +48,9 @@ highlights:
     - org: medialab
       role: Undergraduate Researcher — Tactile VR actuators
       when: 2014 – 2017
-  more: Full CV and publications →
+  more:
+    cv: Full CV
+    publications: Publications
 
 contact:
   heading: Contact
