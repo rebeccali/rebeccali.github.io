@@ -2,7 +2,7 @@
 name: CMS branch automation
 on:
   push:
-    branches: [cms-pages, master]
+    branches: [cms-updates, master]
 permissions:
   contents: write
   pull-requests: write
