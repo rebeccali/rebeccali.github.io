@@ -1,0 +1,37 @@
+# .github/workflows/cms-sync.yml
+name: CMS branch automation
+on:
+  push:
+    branches: [cms-pages, master]
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  open-pr:
+    if: github.ref == 'refs/heads/cms-pages'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh pr list -R "$GITHUB_REPOSITORY" --head cms-pages --base master --json number --jq length)
+          if [ "$existing" = "0" ]; then
+            gh pr create -R "$GITHUB_REPOSITORY" --head cms-pages --base master \
+              --title "Content update from Pages CMS" \
+              --body "Automated PR for edits made in Pages CMS."
+          fi
+
+  sync-branch:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cms-pages
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge origin/master -m "Sync master into cms-pages"
+          git push origin cms-pages
